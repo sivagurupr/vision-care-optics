@@ -17,520 +17,656 @@
                 extend: {
                     fontFamily: {
                         sans: ['"Noto Sans Tamil"', 'Inter', 'sans-serif'],
+                        ui: ['Inter', '"Noto Sans Tamil"', 'sans-serif']
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#142850',
+                            dark: '#0B1730'
+                        },
+                        tealopt: {
+                            DEFAULT: '#0D7377',
+                            bright: '#14B8A6',
+                            soft: '#F0FDFA'
+                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
         html {
             scroll-behavior: smooth;
         }
     </style>
 </head>
-<body class="bg-slate-900 text-[#142850] antialiased min-h-screen flex flex-col items-center justify-start font-sans">
+<body class="bg-slate-50 text-navy antialiased selection:bg-tealopt-bright selection:text-navy-dark font-sans">
 
-    <!-- Top Preview Control Bar (Can be hidden for clean WhatsApp screenshots) -->
-    <div id="preview-bar" class="sticky top-0 z-50 w-full bg-slate-950/95 backdrop-blur-md border-b border-slate-800 px-3 py-2 shadow-lg">
-        <div class="max-w-[430px] mx-auto flex items-center justify-between gap-2">
-            <!-- Bilingual Toggle Switch -->
-            <div class="flex items-center bg-slate-900 p-0.5 rounded-full border border-teal-500/40 shrink-0">
-                <button onclick="setLanguage('ta')" id="btn-lang-ta" class="px-3 py-1 rounded-full text-[11px] font-bold transition-all bg-teal-400 text-[#142850] shadow">
-                    தமிழ்
-                </button>
-                <button onclick="setLanguage('en')" id="btn-lang-en" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all text-slate-300 hover:text-white">
-                    English
-                </button>
-            </div>
-
-            <!-- Clean Screenshot Mode Button -->
-            <button onclick="toggleScreenshotMode()" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0">
-                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-                <span>Clean Screenshot</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- Floating Restore Button (Visible only when top bar is hidden) -->
-    <button id="restore-bar-btn" onclick="toggleScreenshotMode()" class="hidden fixed bottom-4 right-4 z-50 bg-slate-900/90 hover:bg-slate-950 text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-xl border border-slate-700 backdrop-blur-sm flex items-center gap-1.5 transition">
-        <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <span>Show Controls</span>
-    </button>
-
-    <!-- Main Mobile Viewport Frame -->
-    <main id="viewport-wrapper" class="w-full sm:max-w-[430px] sm:my-6 sm:rounded-[2.25rem] sm:border-[8px] sm:border-slate-800 sm:shadow-2xl bg-[#F8FAFC] overflow-hidden relative transition-all">
-
-        <!-- Sticky Clean Medical & Optical Header -->
-        <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0D7377] to-[#142850] text-white flex items-center justify-center shadow-xs shrink-0">
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="#top" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tealopt to-navy text-white flex items-center justify-center shadow-xs shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                         <circle cx="12" cy="12" r="3" stroke-width="2"/>
                     </svg>
                 </div>
                 <div class="truncate">
-                    <h1 class="font-bold text-xs sm:text-sm leading-tight tracking-wide text-[#142850] truncate" data-i18n="brand_name">
+                    <span class="block font-ui font-bold text-sm sm:text-base tracking-wide text-navy truncate" data-i18n="brand_name">
                         VISION CARE OPTICS
-                    </h1>
-                    <p class="text-[10px] text-[#0D7377] font-semibold truncate" data-i18n="brand_sub">
+                    </span>
+                    <span class="block text-[10px] sm:text-[11px] text-tealopt font-semibold truncate" data-i18n="brand_sub">
                         வேங்கைவாசல் • மேடவாக்கம்
-                    </p>
+                    </span>
                 </div>
-            </div>
-
-            <a href="tel:09444400074" class="flex items-center gap-1 bg-[#0D7377] hover:bg-teal-800 text-white text-xs font-bold px-3 py-1.5 rounded-full transition shadow-xs shrink-0">
-                <span>📞</span>
-                <span data-i18n="nav_call">அழைக்க</span>
             </a>
-        </header>
 
-        <!-- 1) Hero Section with Optical Showroom Background & Fallback Gradient -->
-        <section class="relative bg-gradient-to-br from-[#142850] via-[#0F3D5E] to-[#0D7377] text-white px-5 pt-9 pb-11 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80"
-                 alt="Modern Optical Showroom and Eyewear Display"
-                 onerror="this.style.display='none'"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-45">
-            <div class="absolute inset-0 bg-gradient-to-b from-[#142850]/90 via-[#142850]/82 to-[#0D7377]/95"></div>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-ui font-medium text-slate-600">
+                <a href="#services" class="hover:text-tealopt transition" data-i18n="nav_services">Eyewear & Care</a>
+                <a href="#offers" class="hover:text-tealopt transition" data-i18n="nav_offers">Offers</a>
+                <a href="#reviews" class="hover:text-tealopt transition" data-i18n="nav_reviews">Reviews</a>
+                <a href="#faq" class="hover:text-tealopt transition" data-i18n="nav_faq">FAQ</a>
+            </nav>
 
-            <div class="relative z-10">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-400/20 backdrop-blur-xs border border-teal-300/40 text-teal-200 text-[11px] font-medium mb-3" data-i18n="hero_badge">
+            <!-- Bilingual Toggle + Appointment CTA -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <div class="flex items-center bg-slate-100 p-0.5 rounded-full border border-slate-300">
+                    <button type="button" id="opt-ta" onclick="setOptLang('ta')" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition bg-tealopt text-white shadow-2xs">
+                        தமிழ்
+                    </button>
+                    <button type="button" id="opt-en" onclick="setOptLang('en')" class="px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-ui font-semibold transition text-slate-700 hover:text-navy">
+                        EN
+                    </button>
+                </div>
+
+                <a href="#appointment" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-navy hover:bg-tealopt text-white font-ui font-bold text-xs shadow-xs transition">
+                    <span data-i18n="nav_book">Eye Test</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="top" class="relative bg-gradient-to-br from-navy-dark via-navy to-tealopt text-white overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1400&q=80"
+             alt="Modern Optical Store and Eyewear Display"
+             onerror="this.style.display='none'"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/88 to-tealopt/80"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-tealopt-bright/20 border border-tealopt-bright/40 text-teal-200 text-xs font-medium mb-4" data-i18n="hero_badge">
                     🩺 தகுதிவாய்ந்த ஆப்டோமெட்ரிஸ்ட் • தினசரி சேவை
                 </span>
 
-                <h2 class="text-[20px] sm:text-2xl font-bold leading-snug text-white mb-2.5 drop-shadow" data-i18n="hero_title">
-                    தெளிவான பார்வை, ஸ்டைலான ஃபிரேம்கள் — <span class="text-teal-300">வேங்கைவாசல் & மேடவாக்கத்தில்</span> கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை & பிராண்டட் கண்ணாடிகள்
-                </h2>
+                <h1 class="font-ui text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-4" data-i18n="hero_title">
+                    தெளிவான பார்வை, ஸ்டைலான ஃபிரேம்கள் — <span class="text-teal-300">வேங்கைவாசல் & மேடவாக்கத்தில்</span>
+                </h1>
 
-                <p class="text-xs text-slate-100 leading-relaxed mb-5" data-i18n="hero_desc">
-                    துல்லியமான கண் பரிசோதனை, கம்ப்யூட்டர் ப்ளூ-கட் லென்ஸ்கள், குழந்தைகள் மற்றும் பெரியவர்களுக்கான தரமான பிராண்டட் ஃபிரேம்கள் ஒரே இடத்தில்.
+                <p class="text-xs sm:text-base text-slate-100 leading-relaxed mb-7 max-w-xl" data-i18n="hero_desc">
+                    துல்லியமான கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை, IT ஊழியர்களுக்கான ப்ளூ-கட் லென்ஸ்கள், குழந்தைகள் & பெரியவர்களுக்கான பிராண்டட் கண்ணாடிகள் ஒரே இடத்தில்.
                 </p>
 
-                <a href="#optics-booking" class="w-full py-3 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#142850] font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
-                    <span data-i18n="hero_cta">இலவச கண் பரிசோதனை முன்பதிவு</span>
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                    </svg>
-                </a>
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="#appointment" class="px-6 py-3.5 rounded-xl bg-tealopt-bright hover:bg-teal-300 text-navy-dark font-ui font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                        <span data-i18n="hero_cta">இலவச கண் பரிசோதனை முன்பதிவு</span>
+                        <span>→</span>
+                    </a>
+                    <a href="#services" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-ui font-semibold text-xs sm:text-sm transition" data-i18n="hero_secondary">
+                        சேவைகளைப் பார்க்க
+                    </a>
+                </div>
 
-                <!-- Quick Trust Strip -->
-                <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/20 text-center">
+                <!-- Trust Metrics -->
+                <div class="grid grid-cols-3 gap-4 mt-10 pt-6 border-t border-white/20 max-w-lg">
                     <div>
-                        <p class="font-bold text-xs sm:text-sm text-teal-300" data-i18n="stat1_val">இலவச டெஸ்ட்</p>
-                        <p class="text-[10px] text-slate-200" data-i18n="stat1_lbl">கம்ப்யூட்டரைஸ்டு பரிசோதனை</p>
+                        <p class="font-ui text-lg sm:text-2xl font-bold text-teal-300" data-i18n="s1_val">Free Test</p>
+                        <p class="text-[11px] sm:text-xs text-slate-200" data-i18n="s1_lbl">கம்ப்யூட்டரைஸ்டு பரிசோதனை</p>
                     </div>
                     <div>
-                        <p class="font-bold text-xs sm:text-sm text-teal-300" data-i18n="stat2_val">500+ டிசைன்</p>
-                        <p class="text-[10px] text-slate-200" data-i18n="stat2_lbl">பிராண்டட் ஃபிரேம்கள்</p>
+                        <p class="font-ui text-lg sm:text-2xl font-bold text-teal-300" data-i18n="s2_val">500+ Frames</p>
+                        <p class="text-[11px] sm:text-xs text-slate-200" data-i18n="s2_lbl">பிராண்டட் கலெக்ஷன்</p>
                     </div>
                     <div>
-                        <p class="font-bold text-xs sm:text-sm text-teal-300" data-i18n="stat3_val">விரைவு டெலிவரி</p>
-                        <p class="text-[10px] text-slate-200" data-i18n="stat3_lbl">துல்லியமான லென்ஸ் பிட்டிங்</p>
+                        <p class="font-ui text-lg sm:text-2xl font-bold text-teal-300" data-i18n="s3_val">Fast Fit</p>
+                        <p class="text-[11px] sm:text-xs text-slate-200" data-i18n="s3_lbl">துல்லியமான லென்ஸ் பிட்டிங்</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- 3) Special Offers & Trust Highlights Banner -->
-        <section class="px-4 -mt-4 relative z-20">
-            <div class="bg-white border border-teal-200/90 rounded-2xl p-3.5 shadow-md">
-                <div class="flex items-center justify-between gap-2.5">
-                    <div>
-                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#0D7377] bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full" data-i18n="offer_tag">
-                            சிறப்பு சலுகை • வேங்கைவாசல் & மேடவாக்கம்
-                        </span>
-                        <h3 class="text-xs sm:text-sm font-bold text-[#142850] mt-1.5 leading-snug" data-i18n="offer_title">
-                            இலவச கம்ப்யூட்டர் கண் பரிசோதனை + ஃபிரேம் & லென்ஸ் காம்போ ஆஃபர்!
-                        </h3>
-                        <p class="text-[11px] text-slate-600 mt-0.5 leading-snug" data-i18n="offer_desc">
-                            தேர்ந்தெடுக்கப்பட்ட ஃபிரேம்களில் Buy 1 Get 1 சலுகை & IT ஊழியர்களுக்கு சிறப்பு ப்ளூ-கட் காம்போ.
-                        </p>
-                    </div>
-                    <button onclick="openOfferModal('Combo Offer')" class="px-3 py-2 rounded-xl bg-[#142850] hover:bg-[#0D7377] text-white text-[11px] font-bold shrink-0 transition shadow-xs" data-i18n="offer_btn">
-                        ஆஃபர் பெற
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2) Featured Optical Offerings (4 Visual Cards with Photography & Fallback Gradients) -->
-        <section class="px-4 py-6">
-            <div class="flex items-center justify-between mb-3.5">
-                <div>
-                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D7377]" data-i18n="feat_sub">முக்கிய சேவைகள் & தயாரிப்புகள்</p>
-                    <h3 class="text-lg font-bold text-[#142850]" data-i18n="feat_title">எங்கள் கண் கண்ணாடிப் பிரிவுகள்</h3>
-                </div>
-                <span class="text-[10px] font-semibold bg-teal-50 text-[#0D7377] border border-teal-200 px-2.5 py-1 rounded-full" data-i18n="feat_badge">துல்லியமான தரம்</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-                <!-- Offering 1: Blue-Cut Computer Glasses -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs flex flex-col">
-                    <div class="h-32 bg-gradient-to-br from-[#142850] to-[#0D7377] relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80"
-                             alt="Blue-Cut Computer Glasses for IT and Screen Users"
-                             onerror="this.style.display='none'"
-                             class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-                        <span class="absolute top-2 right-2 bg-teal-400 text-[#142850] text-[9px] font-bold px-2 py-0.5 rounded-full" data-i18n="o1_tag">IT & ஸ்கிரீன்</span>
-                        <p class="absolute bottom-2 left-2.5 right-2 text-xs font-bold text-white leading-tight" data-i18n="o1_title">ப்ளூ-கட் கம்ப்யூட்டர் கண்ணாடி</p>
-                    </div>
-                    <div class="p-2.5 flex-1">
-                        <p class="text-[11px] text-slate-600 leading-snug" data-i18n="o1_desc">நீண்ட நேர லேப்டாப்/மொபைல் பயன்பாட்டால் கண் எரிச்சல் & அழுத்தம் குறையும்.</p>
-                    </div>
-                </div>
-
-                <!-- Offering 2: Trendy Frames & Sunglasses -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs flex flex-col">
-                    <div class="h-32 bg-gradient-to-br from-[#0F766E] to-[#1E3A8A] relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=500&q=80"
-                             alt="Trendy Eyewear Frames and UV Sunglasses"
-                             onerror="this.style.display='none'"
-                             class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-                        <span class="absolute top-2 right-2 bg-amber-300 text-slate-950 text-[9px] font-bold px-2 py-0.5 rounded-full" data-i18n="o2_tag">ஸ்டைல் & UV</span>
-                        <p class="absolute bottom-2 left-2.5 right-2 text-xs font-bold text-white leading-tight" data-i18n="o2_title">ட்ரெண்டி ஃபிரேம்கள் & சன்கிளாஸ்</p>
-                    </div>
-                    <div class="p-2.5 flex-1">
-                        <p class="text-[11px] text-slate-600 leading-snug" data-i18n="o2_desc">லைட்வெயிட் TR90, மெட்டல் ஃபிரேம்கள் & UV பாதுகாப்பு கூலிங் கிளாஸ்கள்.</p>
-                    </div>
-                </div>
-
-                <!-- Offering 3: Computerized Eye Testing -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs flex flex-col">
-                    <div class="h-32 bg-gradient-to-br from-[#1E293B] to-[#0D7377] relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=80"
-                             alt="Computerized Eye Testing Clinic"
-                             onerror="this.style.display='none'"
-                             class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-                        <span class="absolute top-2 right-2 bg-white text-[#142850] text-[9px] font-bold px-2 py-0.5 rounded-full" data-i18n="o3_tag">துல்லியமான டெஸ்ட்</span>
-                        <p class="absolute bottom-2 left-2.5 right-2 text-xs font-bold text-white leading-tight" data-i18n="o3_title">கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை</p>
-                    </div>
-                    <div class="p-2.5 flex-1">
-                        <p class="text-[11px] text-slate-600 leading-snug" data-i18n="o3_desc">நவீன டிஜிட்டல் கருவிகள் மூலம் துல்லியமான பவர் & பார்வைத் திறன் பரிசோதனை.</p>
-                    </div>
-                </div>
-
-                <!-- Offering 4: Kids & Progressive Lenses -->
-                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs flex flex-col">
-                    <div class="h-32 bg-gradient-to-br from-[#0D7377] to-[#142850] relative overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1591076482161-42ce6469f638?auto=format&fit=crop&w=500&q=80"
-                             alt="Kids Eyewear and Progressive Lenses"
-                             onerror="this.style.display='none'"
-                             class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-                        <span class="absolute top-2 right-2 bg-emerald-300 text-slate-950 text-[9px] font-bold px-2 py-0.5 rounded-full" data-i18n="o4_tag">கிட்ஸ் & மல்டிஃபோகல்</span>
-                        <p class="absolute bottom-2 left-2.5 right-2 text-xs font-bold text-white leading-tight" data-i18n="o4_title">கிட்ஸ் & ப்ரோக்ரெசிவ் லென்ஸ்</p>
-                    </div>
-                    <div class="p-2.5 flex-1">
-                        <p class="text-[11px] text-slate-600 leading-snug" data-i18n="o4_desc">உடையாத கிட்ஸ் ஃபிரேம்கள் & தூர-அருகில் தெளிவு தரும் ப்ரோக்ரெசிவ் லென்ஸ்கள்.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Trust Highlights & Quick Appointment Form -->
-        <section id="optics-booking" class="px-4 pb-6">
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-                <h3 class="text-base font-bold text-[#142850] mb-1" data-i18n="form_title">இலவச கண் பரிசோதனை முன்பதிவு</h3>
-                <p class="text-xs text-slate-600 mb-3.5" data-i18n="form_sub">காத்திருப்பு நேரத்தைத் தவிர்க்க உங்கள் நேரத்தைத் தேர்ந்தெடுத்து முன்பதிவு செய்யுங்கள்.</p>
-
-                <form onsubmit="handleBookingSubmit(event)" class="space-y-3">
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1.5" data-i18n="lbl_slot">விரும்பும் நேரம்</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="slot" value="morning" checked class="peer sr-only">
-                                <div class="text-center text-xs py-2 px-2 rounded-xl border border-slate-200 peer-checked:border-[#0D7377] peer-checked:bg-teal-50 peer-checked:text-[#0D7377] font-semibold transition" data-i18n="slot_am">
-                                    ☀️ காலை (10 AM – 1 PM)
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="slot" value="evening" class="peer sr-only">
-                                <div class="text-center text-xs py-2 px-2 rounded-xl border border-slate-200 peer-checked:border-[#0D7377] peer-checked:bg-teal-50 peer-checked:text-[#0D7377] font-semibold transition" data-i18n="slot_pm">
-                                    🌆 மாலை (5 PM – 9 PM)
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-700 mb-1" data-i18n="lbl_name">உங்கள் பெயர்</label>
-                            <input type="text" id="inp-name" placeholder="பெயர் எழுதவும்" required class="w-full text-xs rounded-lg border border-slate-300 px-3 py-2 bg-slate-50 focus:outline-none focus:border-[#0D7377]">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-700 mb-1" data-i18n="lbl_phone">மொபைல் / வாட்ஸ்அப் எண்</label>
-                            <input type="tel" id="inp-phone" placeholder="94444 XXXXX" required class="w-full text-xs rounded-lg border border-slate-300 px-3 py-2 bg-slate-50 focus:outline-none focus:border-[#0D7377]">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-700 mb-1" data-i18n="lbl_need">தேவை / விருப்பம்</label>
-                        <select id="inp-need" class="w-full text-xs rounded-lg border border-slate-300 px-3 py-2 bg-slate-50 focus:outline-none focus:border-[#0D7377]">
-                            <option value="eye_test" data-i18n="opt_n1">இலவச கண் பரிசோதனை (Free Eye Check-up)</option>
-                            <option value="blue_cut" data-i18n="opt_n2">கம்ப்யூட்டர் ப்ளூ-கட் கண்ணாடி (Blue-Cut)</option>
-                            <option value="frame_lens" data-i18n="opt_n3">ஃபிரேம் & லென்ஸ் காம்போ ஆஃபர்</option>
-                            <option value="kids_prog" data-i18n="opt_n4">கிட்ஸ் / ப்ரோக்ரெசிவ் லென்ஸ்</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0D7377] hover:bg-teal-800 text-white font-bold text-xs shadow transition" data-i18n="btn_submit">
-                        கண் பரிசோதனை முன்பதிவு செய்க
-                    </button>
-                </form>
-            </div>
-        </section>
-
-        <!-- 3) Store Hours, Location & Quick Call / WhatsApp Actions Footer -->
-        <footer class="bg-[#142850] text-slate-200 px-4 py-6 text-xs">
-            <div class="text-center mb-4">
-                <h4 class="font-bold text-sm text-white" data-i18n="footer_brand">Vision Care Optics</h4>
-                <p class="text-[11px] text-teal-200 mt-1" data-i18n="footer_addr">வேங்கைவாசல் மெயின் ரோடு, மேடவாக்கம், சென்னை - 600100</p>
-                <p class="text-[11px] text-slate-300 mt-1 font-medium" data-i18n="footer_hours">கடை திறந்திருக்கும் நேரம்: தினமும் காலை 9:30 – இரவு 9:30</p>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-                <a href="tel:09444400074" class="py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#142850] font-bold text-xs flex items-center justify-center gap-1.5 shadow transition">
-                    <span>📞</span>
-                    <span data-i18n="btn_call">நேரடி அழைப்பு</span>
-                </a>
-                <button onclick="openOfferModal('WhatsApp')" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow transition">
-                    <span>💬</span>
-                    <span data-i18n="btn_wa">வாட்ஸ்அப் சாட்</span>
-                </button>
-            </div>
-            <p class="text-center text-[10px] text-teal-200/80 mt-4">📞 +91 94444 00074</p>
-        </footer>
-
-        <!-- Interactive Confirmation / WhatsApp Enquiry Modal -->
-        <div id="feedback-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-xs w-full p-5 text-center shadow-2xl border border-teal-200">
-                <div class="w-12 h-12 rounded-full bg-teal-100 text-[#0D7377] flex items-center justify-center mx-auto mb-3">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                </div>
-                <h4 id="modal-title" class="font-bold text-base text-[#142850]">முன்பதிவு உறுதி செய்யப்பட்டது!</h4>
-                <p id="modal-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                    நேரடி வெப்சைட்டில், வாடிக்கையாளர் விவரங்கள் உடனடியாக Vision Care Optics வாட்ஸ்அப் எண்ணிற்கு (+91 94444 00074) அனுப்பப்படும்.
-                </p>
-                <button onclick="closeModal()" id="modal-close-btn" class="mt-4 w-full py-2.5 rounded-xl bg-[#142850] text-white text-xs font-bold hover:bg-[#0D7377] transition">
-                    சரி (Close)
-                </button>
             </div>
         </div>
+    </section>
 
-    </main>
+    <!-- Special Offers Highlight Section -->
+    <section id="offers" class="py-8 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="bg-tealopt-soft border border-tealopt/30 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+            <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-tealopt text-white font-ui text-[10px] font-bold uppercase tracking-wider mb-1.5" data-i18n="offer_badge">
+                    LOCAL COMBO OFFER • VENGAIVASAL & MEDAVAKKAM
+                </span>
+                <h2 class="font-ui text-lg sm:text-xl font-bold text-navy" data-i18n="offer_title">
+                    இலவச கம்ப்யூட்டர் கண் பரிசோதனை + ஃபிரேம் & ப்ளூ-கட் லென்ஸ் காம்போ!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="offer_desc">
+                    குடும்ப உறுப்பினர்கள் மற்றும் IT / அலுவலகப் பணியாளர்களுக்கு ஏற்ற மதிப்புமிக்க கண்ணாடி & லென்ஸ் காம்போ சலுகைகள்.
+                </p>
+            </div>
+            <a href="#appointment" onclick="selectNeed('Frame + Lens Combo Offer')" class="px-5 py-2.5 rounded-xl bg-tealopt hover:bg-navy text-white font-ui font-bold text-xs sm:text-sm shrink-0 transition shadow-xs">
+                <span data-i18n="offer_cta">ஆஃபர் விவரம் கேட்க</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Eyewear & Eye Care Grid -->
+    <section id="services" class="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-tealopt font-ui text-xs font-bold uppercase tracking-wider mb-2" data-i18n="srv_kicker">
+                EYEWEAR & CLINICAL CARE
+            </span>
+            <h2 class="font-ui text-2xl sm:text-3xl font-bold text-navy mb-2" data-i18n="srv_heading">
+                எங்கள் கண் கண்ணாடி & பரிசோதனைப் பிரிவுகள்
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600" data-i18n="srv_sub">
+                தெளிவான பார்வை மற்றும் நாள் முழுவதும் கண் அழுத்தமில்லாத வசதிக்கான தரமான தீர்வுகள்.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Item 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-navy to-tealopt relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"
+                         alt="Blue-Cut Computer Glasses"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-tealopt-bright text-navy-dark text-[10px] font-bold" data-i18n="o1_tag">
+                        IT & ஸ்கிரீன்
+                    </span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-ui font-bold text-base text-navy mb-1.5" data-i18n="o1_title">ப்ளூ-கட் கம்ப்யூட்டர் கண்ணாடி</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="o1_desc">
+                            நீண்ட நேர கம்ப்யூட்டர்/மொபைல் பயன்பாட்டால் ஏற்படும் கண் எரிச்சல், தலைவலி மற்றும் சோர்வைக் குறைக்கும் லென்ஸ்கள்.
+                        </p>
+                    </div>
+                    <a href="#appointment" onclick="selectNeed('Blue-Cut Computer Glasses')" class="text-xs font-ui font-bold text-tealopt hover:text-navy transition">
+                        <span data-i18n="book_link">முன்பதிவு செய்ய</span> →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-tealopt to-sky-800 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=700&q=80"
+                         alt="Trendy Frames and UV Sunglasses"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900 text-[10px] font-bold" data-i18n="o2_tag">
+                        ஸ்டைல் & UV
+                    </span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-ui font-bold text-base text-navy mb-1.5" data-i18n="o2_title">ட்ரெண்டி ஃபிரேம்கள் & சன்கிளாஸ்</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="o2_desc">
+                            லைட்வெயிட் TR90, ஸ்டைலிஷ் மெட்டல் ஃபிரேம்கள் மற்றும் சூரிய ஒளியிலிருந்து பாதுகாக்கும் UV சன்கிளாஸ்கள்.
+                        </p>
+                    </div>
+                    <a href="#appointment" onclick="selectNeed('Trendy Frames & Sunglasses')" class="text-xs font-ui font-bold text-tealopt hover:text-navy transition">
+                        <span data-i18n="book_link">முன்பதிவு செய்ய</span> →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-slate-800 to-tealopt relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80"
+                         alt="Computerized Eye Testing"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white text-navy text-[10px] font-bold" data-i18n="o3_tag">
+                        துல்லியமான டெஸ்ட்
+                    </span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-ui font-bold text-base text-navy mb-1.5" data-i18n="o3_title">கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="o3_desc">
+                            நவீன டிஜிட்டல் பரிசோதனைக் கருவிகள் மூலம் சரியான பவர் மற்றும் பார்வைத் திறன் மதிப்பீடு.
+                        </p>
+                    </div>
+                    <a href="#appointment" onclick="selectNeed('Free Computerized Eye Check-up')" class="text-xs font-ui font-bold text-tealopt hover:text-navy transition">
+                        <span data-i18n="book_link">முன்பதிவு செய்ய</span> →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+                <div class="h-44 bg-gradient-to-br from-tealopt to-navy relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1591076482161-42ce6469f638?auto=format&fit=crop&w=700&q=80"
+                         alt="Kids Eyewear and Progressive Lenses"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-emerald-300 text-slate-900 text-[10px] font-bold" data-i18n="o4_tag">
+                        கிட்ஸ் & மல்டிஃபோகல்
+                    </span>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-ui font-bold text-base text-navy mb-1.5" data-i18n="o4_title">கிட்ஸ் & ப்ரோக்ரெசிவ் லென்ஸ்</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4" data-i18n="o4_desc">
+                            குழந்தைகளுக்கான உறுதியான ஃபிரேம்கள் மற்றும் தூரம்-அருகில் இரண்டிலும் தெளிவு தரும் ப்ரோக்ரெசிவ் லென்ஸ்கள்.
+                        </p>
+                    </div>
+                    <a href="#appointment" onclick="selectNeed('Kids / Progressive Lenses')" class="text-xs font-ui font-bold text-tealopt hover:text-navy transition">
+                        <span data-i18n="book_link">முன்பதிவு செய்ய</span> →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Testimonials -->
+    <section id="reviews" class="py-12 px-4 sm:px-6 bg-slate-100/80 border-y border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-ui text-2xl sm:text-3xl font-bold text-navy text-center mb-9" data-i18n="rev_heading">
+                வாடிக்கையாளர் நம்பிக்கை & கருத்துகள்
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                    <div class="text-amber-400 text-sm mb-2">★★★★★</div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4" data-i18n="rev1_text">
+                        "நாள் முழுவதும் லேப்டாப்பில் வேலை செய்வதால் கண் வலி இருந்தது. இங்கே ப்ளூ-கட் லென்ஸ் எடுத்த பிறகு மிகப் பெரிய நிவாரணம் கிடைத்தது."
+                    </p>
+                    <p class="font-bold text-xs text-navy" data-i18n="rev1_author">சந்தோஷ் குமார் — வேங்கைவாசல்</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                    <div class="text-amber-400 text-sm mb-2">★★★★★</div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4" data-i18n="rev2_text">
+                        "பொறுமையாகக் கண் பரிசோதனை செய்து, எங்கள் அப்பாவுக்குத் தகுந்த ப்ரோக்ரெசிவ் கண்ணாடியைத் துல்லியமாக அமைத்துக் கொடுத்தார்கள்."
+                    </p>
+                    <p class="font-bold text-xs text-navy" data-i18n="rev2_author">லாவண்யா — மேடவாக்கம்</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs">
+                    <div class="text-amber-400 text-sm mb-2">★★★★★</div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4" data-i18n="rev3_text">
+                        "குழந்தைகளுக்கான ஃபிரேம்கள் பல டிசைன்களில் இருக்கின்றன. விலை நியாயமாகவும் சேவை வேகமாகவும் இருந்தது."
+                    </p>
+                    <p class="font-bold text-xs text-navy" data-i18n="rev3_author">மோகன்ராஜ் — மாடம்பாக்கம் / மேடவாக்கம்</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-12 px-4 sm:px-6 max-w-3xl mx-auto">
+        <h2 class="font-ui text-2xl sm:text-3xl font-bold text-navy text-center mb-8" data-i18n="faq_heading">
+            பொதுவான கேள்விகள்
+        </h2>
+        <div class="space-y-3">
+            <details open class="rounded-xl border border-slate-200 bg-white p-4">
+                <summary class="font-bold text-xs sm:text-sm text-navy cursor-pointer" data-i18n="oq1">
+                    கடை வார நாட்களிலும் விடுமுறை நாட்களிலும் திறந்திருக்குமா?
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="oa1">
+                    ஆம், Vision Care Optics தினமும் காலை 9:30 முதல் இரவு 9:30 வரை திறந்திருக்கும்.
+                </p>
+            </details>
+
+            <details class="rounded-xl border border-slate-200 bg-white p-4">
+                <summary class="font-bold text-xs sm:text-sm text-navy cursor-pointer" data-i18n="oq2">
+                    புதிய கண்ணாடி எத்தனை நாட்களில் கிடைக்கும்?
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed" data-i18n="oa2">
+                    சாதாரண பவர் லென்ஸ்கள் பெரும்பாலும் விரைவாகவும், சிறப்பு லென்ஸ்கள் தேவையான துல்லியத்துடனும் மிகக் குறுகிய காலத்தில் வழங்கப்படும்.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Interactive Appointment Form + Instant WhatsApp Generator -->
+    <section id="appointment" class="py-14 px-4 sm:px-6 bg-gradient-to-br from-navy-dark via-navy to-tealopt text-white">
+        <div class="max-w-3xl mx-auto bg-white text-navy rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-tealopt-soft text-tealopt font-ui text-[11px] font-bold uppercase mb-2" data-i18n="form_badge">
+                APPOINTMENT & WHATSAPP GENERATOR
+            </span>
+            <h2 class="font-ui text-2xl sm:text-3xl font-bold text-navy mb-1" data-i18n="form_title">
+                இலவச கண் பரிசோதனை முன்பதிவு
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mb-6" data-i18n="form_sub">
+                உங்கள் நேரம் மற்றும் தேவையைத் தேர்ந்தெடுத்து உடனடி WhatsApp மெசேஜை உருவாக்குங்கள்.
+            </p>
+
+            <form id="opt-form" onsubmit="generateOptWhatsApp(event)" class="space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="opt-name" class="block font-semibold text-slate-700 mb-1" data-i18n="ol_name">உங்கள் பெயர் *</label>
+                        <input type="text" id="opt-name" required placeholder="பெயர் எழுதவும்" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:border-tealopt">
+                    </div>
+                    <div>
+                        <label for="opt-phone" class="block font-semibold text-slate-700 mb-1" data-i18n="ol_phone">மொபைல் / WhatsApp எண் *</label>
+                        <input type="tel" id="opt-phone" required placeholder="94444 XXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:border-tealopt">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="opt-need" class="block font-semibold text-slate-700 mb-1" data-i18n="ol_need">சேவை / தேவை</label>
+                        <select id="opt-need" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:border-tealopt">
+                            <option value="Free Computerized Eye Check-up" data-i18n="on_1">இலவச கம்ப்யூட்டர் கண் பரிசோதனை</option>
+                            <option value="Blue-Cut Computer Glasses" data-i18n="on_2">ப்ளூ-கட் கம்ப்யூட்டர் கண்ணாடி</option>
+                            <option value="Frame + Lens Combo Offer" data-i18n="on_3">ஃபிரேம் & லென்ஸ் காம்போ ஆஃபர்</option>
+                            <option value="Trendy Frames & Sunglasses" data-i18n="on_4">ட்ரெண்டி ஃபிரேம்கள் & சன்கிளாஸ்</option>
+                            <option value="Kids / Progressive Lenses" data-i18n="on_5">கிட்ஸ் / ப்ரோக்ரெசிவ் லென்ஸ்</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="opt-slot" class="block font-semibold text-slate-700 mb-1" data-i18n="ol_slot">விரும்பும் நேரம்</label>
+                        <select id="opt-slot" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-slate-50 focus:outline-none focus:border-tealopt">
+                            <option value="Morning (10 AM – 1 PM)" data-i18n="os_1">காலை (10 AM – 1 PM)</option>
+                            <option value="Afternoon (1 PM – 5 PM)" data-i18n="os_2">மதியம் (1 PM – 5 PM)</option>
+                            <option value="Evening (5 PM – 9 PM)" data-i18n="os_3">மாலை (5 PM – 9 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-tealopt hover:bg-navy text-white font-ui font-bold text-xs sm:text-sm shadow-md transition" data-i18n="o_submit">
+                    WhatsApp முன்பதிவு மெசேஜ் உருவாக்குக
+                </button>
+            </form>
+
+            <!-- Instant WhatsApp Output -->
+            <div id="opt-wa-box" class="hidden mt-5 pt-4 border-t border-slate-200 bg-tealopt-soft rounded-2xl p-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-ui font-bold text-[11px] text-navy uppercase" data-i18n="wa_out_title">
+                        Instant WhatsApp Message
+                    </span>
+                    <button type="button" onclick="copyOptMessage()" id="opt-copy-btn" class="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition" data-i18n="btn_copy">
+                        Copy Text
+                    </button>
+                </div>
+                <pre id="opt-wa-text" class="whitespace-pre-wrap font-sans text-xs text-slate-800 bg-white p-3 rounded-xl border border-teal-200 max-h-40 overflow-y-auto"></pre>
+                <a id="opt-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-ui font-bold text-xs text-center shadow transition flex items-center justify-center gap-1.5">
+                    <span>💬</span>
+                    <span data-i18n="btn_send_wa">WhatsApp-ல் அனுப்புக</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-dark text-slate-300 py-10 px-4 sm:px-6 text-xs">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-white/10">
+            <div>
+                <h3 class="font-ui font-bold text-base text-white mb-1.5" data-i18n="brand_name">VISION CARE OPTICS</h3>
+                <p class="leading-relaxed text-slate-300/85" data-i18n="ofoot_about">
+                    வேங்கைவாசல் & மேடவாக்கம் பகுதியில் நம்பகமான கண் பரிசோதனை மற்றும் கண்ணாடி சேவை மையம்.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-ui font-bold text-white uppercase tracking-wider mb-1.5" data-i18n="ofoot_loc">முகவரி & நேரம்</h4>
+                <p data-i18n="ofoot_addr">வேங்கைவாசல் மெயின் ரோடு, மேடவாக்கம், சென்னை - 600100.</p>
+                <p class="text-teal-300 mt-1" data-i18n="ofoot_hours">தினமும் திறந்திருக்கும்: காலை 9:30 – இரவு 9:30</p>
+            </div>
+            <div>
+                <h4 class="font-ui font-bold text-white uppercase tracking-wider mb-1.5" data-i18n="ofoot_contact">தொடர்புக்கு</h4>
+                <p>📞 <a href="tel:+919444400074" class="hover:text-teal-300 transition">+91 94444 00074</a></p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+            <p data-i18n="ofoot_copy">© 2026 Vision Care Optics, Vengaivasal / Medavakkam. All rights reserved.</p>
+            <p>தமிழ் / English</p>
+        </div>
+    </footer>
 
     <script>
-        // Complete Bilingual Dictionary (Natural Tamil & English)
-        const translations = {
+        const OPTICS_WHATSAPP = "919444400074";
+
+        const i18nOptics = {
             ta: {
                 brand_name: "VISION CARE OPTICS",
                 brand_sub: "வேங்கைவாசல் • மேடவாக்கம்",
-                nav_call: "அழைக்க",
+                nav_services: "கண்ணாடிகள்",
+                nav_offers: "சலுகைகள்",
+                nav_reviews: "கருத்துகள்",
+                nav_faq: "கேள்விகள்",
+                nav_book: "கண் பரிசோதனை",
                 hero_badge: "🩺 தகுதிவாய்ந்த ஆப்டோமெட்ரிஸ்ட் • தினசரி சேவை",
-                hero_title: 'தெளிவான பார்வை, ஸ்டைலான ஃபிரேம்கள் — <span class="text-teal-300">வேங்கைவாசல் & மேடவாக்கத்தில்</span> கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை & பிராண்டட் கண்ணாடிகள்',
-                hero_desc: "துல்லியமான கண் பரிசோதனை, கம்ப்யூட்டர் ப்ளூ-கட் லென்ஸ்கள், குழந்தைகள் மற்றும் பெரியவர்களுக்கான தரமான பிராண்டட் ஃபிரேம்கள் ஒரே இடத்தில்.",
+                hero_title: 'தெளிவான பார்வை, ஸ்டைலான ஃபிரேம்கள் — <span class="text-teal-300">வேங்கைவாசல் & மேடவாக்கத்தில்</span>',
+                hero_desc: "துல்லியமான கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை, IT ஊழியர்களுக்கான ப்ளூ-கட் லென்ஸ்கள், குழந்தைகள் & பெரியவர்களுக்கான பிராண்டட் கண்ணாடிகள் ஒரே இடத்தில்.",
                 hero_cta: "இலவச கண் பரிசோதனை முன்பதிவு",
-                stat1_val: "இலவச டெஸ்ட்",
-                stat1_lbl: "கம்ப்யூட்டரைஸ்டு பரிசோதனை",
-                stat2_val: "500+ டிசைன்",
-                stat2_lbl: "பிராண்டட் ஃபிரேம்கள்",
-                stat3_val: "விரைவு டெலிவரி",
-                stat3_lbl: "துல்லியமான லென்ஸ் பிட்டிங்",
-                offer_tag: "சிறப்பு சலுகை • வேங்கைவாசல் & மேடவாக்கம்",
-                offer_title: "இலவச கம்ப்யூட்டர் கண் பரிசோதனை + ஃபிரேம் & லென்ஸ் காம்போ ஆஃபர்!",
-                offer_desc: "தேர்ந்தெடுக்கப்பட்ட ஃபிரேம்களில் Buy 1 Get 1 சலுகை & IT ஊழியர்களுக்கு சிறப்பு ப்ளூ-கட் காம்போ.",
-                offer_btn: "ஆஃபர் பெற",
-                feat_sub: "முக்கிய சேவைகள் & தயாரிப்புகள்",
-                feat_title: "எங்கள் கண் கண்ணாடிப் பிரிவுகள்",
-                feat_badge: "துல்லியமான தரம்",
+                hero_secondary: "சேவைகளைப் பார்க்க",
+                s1_val: "இலவச டெஸ்ட்",
+                s1_lbl: "கம்ப்யூட்டரைஸ்டு பரிசோதனை",
+                s2_val: "500+ டிசைன்",
+                s2_lbl: "பிராண்டட் கலெக்ஷன்",
+                s3_val: "விரைவு பிட்டிங்",
+                s3_lbl: "துல்லியமான லென்ஸ் பிட்டிங்",
+                offer_badge: "சிறப்பு காம்போ சலுகை • வேங்கைவாசல் & மேடவாக்கம்",
+                offer_title: "இலவச கம்ப்யூட்டர் கண் பரிசோதனை + ஃபிரேம் & ப்ளூ-கட் லென்ஸ் காம்போ!",
+                offer_desc: "குடும்ப உறுப்பினர்கள் மற்றும் IT / அலுவலகப் பணியாளர்களுக்கு ஏற்ற மதிப்புமிக்க கண்ணாடி & லென்ஸ் காம்போ சலுகைகள்.",
+                offer_cta: "ஆஃபர் விவரம் கேட்க",
+                srv_kicker: "கண்ணாடி & கண் பராமரிப்பு",
+                srv_heading: "எங்கள் கண் கண்ணாடி & பரிசோதனைப் பிரிவுகள்",
+                srv_sub: "தெளிவான பார்வை மற்றும் நாள் முழுவதும் கண் அழுத்தமில்லாத வசதிக்கான தரமான தீர்வுகள்.",
                 o1_tag: "IT & ஸ்கிரீன்",
                 o1_title: "ப்ளூ-கட் கம்ப்யூட்டர் கண்ணாடி",
-                o1_desc: "நீண்ட நேர லேப்டாப்/மொபைல் பயன்பாட்டால் கண் எரிச்சல் & அழுத்தம் குறையும்.",
+                o1_desc: "நீண்ட நேர கம்ப்யூட்டர்/மொபைல் பயன்பாட்டால் ஏற்படும் கண் எரிச்சல், தலைவலி மற்றும் சோர்வைக் குறைக்கும் லென்ஸ்கள்.",
                 o2_tag: "ஸ்டைல் & UV",
                 o2_title: "ட்ரெண்டி ஃபிரேம்கள் & சன்கிளாஸ்",
-                o2_desc: "லைட்வெயிட் TR90, மெட்டல் ஃபிரேம்கள் & UV பாதுகாப்பு கூலிங் கிளாஸ்கள்.",
+                o2_desc: "லைட்வெயிட் TR90, ஸ்டைலிஷ் மெட்டல் ஃபிரேம்கள் மற்றும் சூரிய ஒளியிலிருந்து பாதுகாக்கும் UV சன்கிளாஸ்கள்.",
                 o3_tag: "துல்லியமான டெஸ்ட்",
                 o3_title: "கம்ப்யூட்டரைஸ்டு கண் பரிசோதனை",
-                o3_desc: "நவீன டிஜிட்டல் கருவிகள் மூலம் துல்லியமான பவர் & பார்வைத் திறன் பரிசோதனை.",
+                o3_desc: "நவீன டிஜிட்டல் பரிசோதனைக் கருவிகள் மூலம் சரியான பவர் மற்றும் பார்வைத் திறன் மதிப்பீடு.",
                 o4_tag: "கிட்ஸ் & மல்டிஃபோகல்",
                 o4_title: "கிட்ஸ் & ப்ரோக்ரெசிவ் லென்ஸ்",
-                o4_desc: "உடையாத கிட்ஸ் ஃபிரேம்கள் & தூர-அருகில் தெளிவு தரும் ப்ரோக்ரெசிவ் லென்ஸ்கள்.",
+                o4_desc: "குழந்தைகளுக்கான உறுதியான ஃபிரேம்கள் மற்றும் தூரம்-அருகில் இரண்டிலும் தெளிவு தரும் ப்ரோக்ரெசிவ் லென்ஸ்கள்.",
+                book_link: "முன்பதிவு செய்ய",
+                rev_heading: "வாடிக்கையாளர் நம்பிக்கை & கருத்துகள்",
+                rev1_text: '"நாள் முழுவதும் லேப்டாப்பில் வேலை செய்வதால் கண் வலி இருந்தது. இங்கே ப்ளூ-கட் லென்ஸ் எடுத்த பிறகு மிகப் பெரிய நிவாரணம் கிடைத்தது."',
+                rev1_author: "சந்தோஷ் குமார் — வேங்கைவாசல்",
+                rev2_text: '"பொறுமையாகக் கண் பரிசோதனை செய்து, எங்கள் அப்பாவுக்குத் தகுந்த ப்ரோக்ரெசிவ் கண்ணாடியைத் துல்லியமாக அமைத்துக் கொடுத்தார்கள்."',
+                rev2_author: "லாவண்யா — மேடவாக்கம்",
+                rev3_text: '"குழந்தைகளுக்கான ஃபிரேம்கள் பல டிசைன்களில் இருக்கின்றன. விலை நியாயமாகவும் சேவை வேகமாகவும் இருந்தது."',
+                rev3_author: "மோகன்ராஜ் — மாடம்பாக்கம் / மேடவாக்கம்",
+                faq_heading: "பொதுவான கேள்விகள்",
+                oq1: "கடை வார நாட்களிலும் விடுமுறை நாட்களிலும் திறந்திருக்குமா?",
+                oa1: "ஆம், Vision Care Optics தினமும் காலை 9:30 முதல் இரவு 9:30 வரை திறந்திருக்கும்.",
+                oq2: "புதிய கண்ணாடி எத்தனை நாட்களில் கிடைக்கும்?",
+                oa2: "சாதாரண பவர் லென்ஸ்கள் பெரும்பாலும் விரைவாகவும், சிறப்பு லென்ஸ்கள் தேவையான துல்லியத்துடனும் மிகக் குறுகிய காலத்தில் வழங்கப்படும்.",
+                form_badge: "அப்பாயின்ட்மென்ட் & WhatsApp மெசேஜ்",
                 form_title: "இலவச கண் பரிசோதனை முன்பதிவு",
-                form_sub: "காத்திருப்பு நேரத்தைத் தவிர்க்க உங்கள் நேரத்தைத் தேர்ந்தெடுத்து முன்பதிவு செய்யுங்கள்.",
-                lbl_slot: "விரும்பும் நேரம்",
-                slot_am: "☀️ காலை (10 AM – 1 PM)",
-                slot_pm: "🌆 மாலை (5 PM – 9 PM)",
-                lbl_name: "உங்கள் பெயர்",
-                lbl_phone: "மொபைல் / வாட்ஸ்அப் எண்",
-                lbl_need: "தேவை / விருப்பம்",
-                opt_n1: "இலவச கண் பரிசோதனை (Free Eye Check-up)",
-                opt_n2: "கம்ப்யூட்டர் ப்ளூ-கட் கண்ணாடி (Blue-Cut)",
-                opt_n3: "ஃபிரேம் & லென்ஸ் காம்போ ஆஃபர்",
-                opt_n4: "கிட்ஸ் / ப்ரோக்ரெசிவ் லென்ஸ்",
-                btn_submit: "கண் பரிசோதனை முன்பதிவு செய்க",
-                footer_brand: "Vision Care Optics",
-                footer_addr: "வேங்கைவாசல் மெயின் ரோடு, மேடவாக்கம், சென்னை - 600100",
-                footer_hours: "கடை திறந்திருக்கும் நேரம்: தினமும் காலை 9:30 – இரவு 9:30",
-                btn_call: "நேரடி அழைப்பு",
-                btn_wa: "வாட்ஸ்அப் சாட்"
+                form_sub: "உங்கள் நேரம் மற்றும் தேவையைத் தேர்ந்தெடுத்து உடனடி WhatsApp மெசேஜை உருவாக்குங்கள்.",
+                ol_name: "உங்கள் பெயர் *",
+                ol_phone: "மொபைல் / WhatsApp எண் *",
+                ol_need: "சேவை / தேவை",
+                on_1: "இலவச கம்ப்யூட்டர் கண் பரிசோதனை",
+                on_2: "ப்ளூ-கட் கம்ப்யூட்டர் கண்ணாடி",
+                on_3: "ஃபிரேம் & லென்ஸ் காம்போ ஆஃபர்",
+                on_4: "ட்ரெண்டி ஃபிரேம்கள் & சன்கிளாஸ்",
+                on_5: "கிட்ஸ் / ப்ரோக்ரெசிவ் லென்ஸ்",
+                ol_slot: "விரும்பும் நேரம்",
+                os_1: "காலை (10 AM – 1 PM)",
+                os_2: "மதியம் (1 PM – 5 PM)",
+                os_3: "மாலை (5 PM – 9 PM)",
+                o_submit: "WhatsApp முன்பதிவு மெசேஜ் உருவாக்குக",
+                wa_out_title: "தயாரான WhatsApp மெசேஜ்",
+                btn_copy: "காப்பி செய்",
+                btn_send_wa: "WhatsApp-ல் அனுப்புக",
+                ofoot_about: "வேங்கைவாசல் & மேடவாக்கம் பகுதியில் நம்பகமான கண் பரிசோதனை மற்றும் கண்ணாடி சேவை மையம்.",
+                ofoot_loc: "முகவரி & நேரம்",
+                ofoot_addr: "வேங்கைவாசல் மெயின் ரோடு, மேடவாக்கம், சென்னை - 600100.",
+                ofoot_hours: "தினமும் திறந்திருக்கும்: காலை 9:30 – இரவு 9:30",
+                ofoot_contact: "தொடர்புக்கு",
+                ofoot_copy: "© 2026 Vision Care Optics, Vengaivasal / Medavakkam. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
             },
             en: {
                 brand_name: "VISION CARE OPTICS",
-                brand_sub: "Vengaivasal • Medavakkam",
-                nav_call: "Call Now",
+                brand_sub: "VENGAIVASAL • MEDAVAKKAM",
+                nav_services: "Eyewear & Care",
+                nav_offers: "Offers",
+                nav_reviews: "Reviews",
+                nav_faq: "FAQ",
+                nav_book: "Eye Test",
                 hero_badge: "🩺 Certified Optometrist • Open Daily",
-                hero_title: 'Clear Vision, Stylish Frames — <span class="text-teal-300">Computerized Eye Testing & Branded Eyewear</span> in Vengaivasal / Medavakkam',
-                hero_desc: "Precision computerized vision check-ups, Blue-Cut lenses for screen comfort, and trendy frames for kids, adults, and seniors.",
+                hero_title: 'Clear Vision, Stylish Frames — <span class="text-teal-300">in Vengaivasal & Medavakkam</span>',
+                hero_desc: "Accurate computerized eye check-ups, Blue-Cut screen lenses for professionals, and quality frames for kids, adults, and seniors.",
                 hero_cta: "Book Free Eye Check-up",
-                stat1_val: "Free Eye Test",
-                stat1_lbl: "Computerized Screening",
-                stat2_val: "500+ Frames",
-                stat2_lbl: "Branded Collections",
-                stat3_val: "Fast Fitting",
-                stat3_lbl: "Precision Lenses",
-                offer_tag: "Special Offer • Vengaivasal & Medavakkam",
-                offer_title: "Free Computerized Eye Test + Frame & Lens Combo Offers!",
-                offer_desc: "Buy 1 Get 1 on select frames & special Blue-Cut lens bundles for IT and office professionals.",
-                offer_btn: "Claim Offer",
-                feat_sub: "Eyewear & Clinical Care",
-                feat_title: "Featured Optical Offerings",
-                feat_badge: "Precision Care",
+                hero_secondary: "Explore Services",
+                s1_val: "Free Test",
+                s1_lbl: "Computerized Check-up",
+                s2_val: "500+ Frames",
+                s2_lbl: "Branded Collections",
+                s3_val: "Fast Fit",
+                s3_lbl: "Precision Lens Fitting",
+                offer_badge: "LOCAL COMBO OFFER • VENGAIVASAL & MEDAVAKKAM",
+                offer_title: "Free Computerized Eye Test + Frame & Blue-Cut Lens Combos!",
+                offer_desc: "Practical eyewear and lens combo options for families and IT/office professionals.",
+                offer_cta: "Ask About Offers",
+                srv_kicker: "EYEWEAR & CLINICAL CARE",
+                srv_heading: "Featured Eyewear & Eye Testing",
+                srv_sub: "Thoughtful vision solutions designed for everyday clarity and comfort.",
                 o1_tag: "IT & Screen",
                 o1_title: "Blue-Cut Computer Glasses",
-                o1_desc: "Reduces digital eye strain, glare & fatigue during long laptop/mobile hours.",
-                o2_tag: "Trendy & UV",
+                o1_desc: "Helps ease digital eye strain and glare during extended laptop and screen hours.",
+                o2_tag: "Style & UV",
                 o2_title: "Trendy Frames & Sunglasses",
-                o2_desc: "Lightweight TR90, sleek metal frames & UV-protected polarized sunglasses.",
+                o2_desc: "Lightweight TR90, smart metal frames, and UV-protective eyewear for daily wear.",
                 o3_tag: "Digital Check",
                 o3_title: "Computerized Eye Testing",
-                o3_desc: "Accurate vision & power screening with modern computerized optometry equipment.",
+                o3_desc: "Modern digital vision screening for accurate power check-ups and lens guidance.",
                 o4_tag: "Kids & Multifocal",
                 o4_title: "Kids & Progressive Lenses",
-                o4_desc: "Flexible kids frames & seamless multifocal/progressive lenses for near & far clarity.",
+                o4_desc: "Durable frames for children and smooth progressive lenses for distance and reading clarity.",
+                book_link: "Book Slot",
+                rev_heading: "Trusted by Local Families",
+                rev1_text: '"Long hours on my laptop used to strain my eyes. The Blue-Cut lenses here made a noticeable difference."',
+                rev1_author: "Santhosh Kumar — Vengaivasal",
+                rev2_text: '"Patient eye testing and clear guidance when choosing progressive glasses for my father."',
+                rev2_author: "Lavanya — Medavakkam",
+                rev3_text: '"Good variety of kids frames with fair pricing and prompt service."',
+                rev3_author: "Mohanraj — Madambakkam / Medavakkam",
+                faq_heading: "Frequently Asked Questions",
+                oq1: "Is the store open on weekdays and weekends?",
+                oa1: "Yes, Vision Care Optics is open daily from 9:30 AM to 9:30 PM.",
+                oq2: "How quickly can I get my glasses fitted?",
+                oa2: "Standard lenses are fitted promptly, and specialty lenses are delivered in a short turnaround once power is verified.",
+                form_badge: "APPOINTMENT & WHATSAPP GENERATOR",
                 form_title: "Book Free Eye Check-up",
-                form_sub: "Skip the wait—pick your preferred time slot for a quick eye check-up.",
-                lbl_slot: "Preferred Time Slot",
-                slot_am: "☀️ Morning (10 AM – 1 PM)",
-                slot_pm: "🌆 Evening (5 PM – 9 PM)",
-                lbl_name: "Your Name",
-                lbl_phone: "Mobile / WhatsApp Number",
-                lbl_need: "Service / Eyewear Need",
-                opt_n1: "Free Computerized Eye Check-up",
-                opt_n2: "Blue-Cut Computer Glasses",
-                opt_n3: "Frame + Lens Combo Offer",
-                opt_n4: "Kids / Progressive Lenses",
-                btn_submit: "Book Free Eye Check-up",
-                footer_brand: "Vision Care Optics",
-                footer_addr: "Vengaivasal Main Road, Medavakkam, Chennai - 600100",
-                footer_hours: "Store Hours: Open All Days • 9:30 AM – 9:30 PM",
-                btn_call: "Call Store",
-                btn_wa: "WhatsApp Chat"
+                form_sub: "Pick your preferred time slot and service to generate an instant WhatsApp message.",
+                ol_name: "Your Name *",
+                ol_phone: "Mobile / WhatsApp Number *",
+                ol_need: "Service / Need",
+                on_1: "Free Computerized Eye Check-up",
+                on_2: "Blue-Cut Computer Glasses",
+                on_3: "Frame + Lens Combo Offer",
+                on_4: "Trendy Frames & Sunglasses",
+                on_5: "Kids / Progressive Lenses",
+                ol_slot: "Preferred Time Slot",
+                os_1: "Morning (10 AM – 1 PM)",
+                os_2: "Afternoon (1 PM – 5 PM)",
+                os_3: "Evening (5 PM – 9 PM)",
+                o_submit: "Generate WhatsApp Appointment Message",
+                wa_out_title: "Instant WhatsApp Message",
+                btn_copy: "Copy Text",
+                btn_send_wa: "Send on WhatsApp",
+                ofoot_about: "Neighborhood eye check-up and optical store serving Vengaivasal and Medavakkam, Chennai.",
+                ofoot_loc: "Location & Hours",
+                ofoot_addr: "Vengaivasal Main Road, Medavakkam, Chennai - 600100.",
+                ofoot_hours: "Open Daily: 9:30 AM – 9:30 PM",
+                ofoot_contact: "Contact",
+                ofoot_copy: "© 2026 Vision Care Optics, Vengaivasal / Medavakkam. All rights reserved."
             }
         };
 
-        let currentLang = 'ta';
+        let currentOptLang = 'ta';
 
-        function setLanguage(lang) {
-            currentLang = lang;
+        function setOptLang(lang) {
+            currentOptLang = lang;
             document.documentElement.lang = lang;
 
-            const btnTa = document.getElementById('btn-lang-ta');
-            const btnEn = document.getElementById('btn-lang-en');
+            const btnTa = document.getElementById('opt-ta');
+            const btnEn = document.getElementById('opt-en');
 
             if (lang === 'ta') {
-                btnTa.className = "px-3 py-1 rounded-full text-[11px] font-bold transition-all bg-teal-400 text-[#142850] shadow";
-                btnEn.className = "px-3 py-1 rounded-full text-[11px] font-semibold transition-all text-slate-300 hover:text-white";
-                document.getElementById('inp-name').placeholder = "பெயர் எழுதவும்";
+                btnTa.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition bg-tealopt text-white shadow-2xs";
+                btnEn.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-ui font-semibold transition text-slate-700 hover:text-navy";
+                document.getElementById('opt-name').placeholder = "பெயர் எழுதவும்";
             } else {
-                btnEn.className = "px-3 py-1 rounded-full text-[11px] font-bold transition-all bg-teal-400 text-[#142850] shadow";
-                btnTa.className = "px-3 py-1 rounded-full text-[11px] font-semibold transition-all text-slate-300 hover:text-white";
-                document.getElementById('inp-name').placeholder = "Enter Your Name";
+                btnEn.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-ui font-bold transition bg-tealopt text-white shadow-2xs";
+                btnTa.className = "px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-bold transition text-slate-700 hover:text-navy";
+                document.getElementById('opt-name').placeholder = "Enter your name";
             }
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
+                if (i18nOptics[lang] && i18nOptics[lang][key]) {
+                    el.innerHTML = i18nOptics[lang][key];
                 }
             });
         }
 
-        // Toggle top control bar for clean WhatsApp screenshots
-        let isCleanMode = false;
-        function toggleScreenshotMode() {
-            isCleanMode = !isCleanMode;
-            const previewBar = document.getElementById('preview-bar');
-            const restoreBtn = document.getElementById('restore-bar-btn');
-            const wrapper = document.getElementById('viewport-wrapper');
-
-            if (isCleanMode) {
-                previewBar.classList.add('hidden');
-                restoreBtn.classList.remove('hidden');
-                wrapper.classList.remove('sm:my-6');
-                wrapper.classList.add('sm:my-2');
-            } else {
-                previewBar.classList.remove('hidden');
-                restoreBtn.classList.add('hidden');
-                wrapper.classList.add('sm:my-6');
-                wrapper.classList.remove('sm:my-2');
+        function selectNeed(needValue) {
+            const sel = document.getElementById('opt-need');
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === needValue) {
+                    sel.selectedIndex = i;
+                    break;
+                }
             }
         }
 
-        function handleBookingSubmit(event) {
+        function generateOptWhatsApp(event) {
             event.preventDefault();
-            const titleEl = document.getElementById('modal-title');
-            const descEl = document.getElementById('modal-desc');
-            const closeBtn = document.getElementById('modal-close-btn');
+            try {
+                const name = document.getElementById('opt-name').value.trim();
+                const phone = document.getElementById('opt-phone').value.trim();
+                const need = document.getElementById('opt-need').selectedOptions[0].text;
+                const slot = document.getElementById('opt-slot').selectedOptions[0].text;
 
-            if (currentLang === 'ta') {
-                titleEl.innerText = "கண் பரிசோதனை முன்பதிவானது!";
-                descEl.innerText = "நேரடி வெப்சைட்டில், வாடிக்கையாளரின் பெயர், நேரம் மற்றும் தேவை விவரம் உடனடியாக Vision Care Optics வாட்ஸ்அப் எண்ணிற்கு (+91 94444 00074) லீட் ஆக வரும்.";
-                closeBtn.innerText = "சரி (Close Preview)";
-            } else {
-                titleEl.innerText = "Eye Check-up Slot Reserved!";
-                descEl.innerText = "In the live website, the visitor's Name, Time Slot, and Eyewear Need are sent straight to Vision Care Optics WhatsApp (+91 94444 00074).";
-                closeBtn.innerText = "Got It (Close Preview)";
+                const msg = currentOptLang === 'ta'
+                    ? `வணக்கம் Vision Care Optics (வேங்கைவாசல் / மேடவாக்கம்),\nகண் பரிசோதனை / கண்ணாடி விவரம் கேட்கிறேன்:\n• பெயர்: ${name}\n• தொடர்பு எண்: ${phone}\n• தேவை: ${need}\n• விரும்பும் நேரம்: ${slot}`
+                    : `Hello Vision Care Optics (Vengaivasal / Medavakkam),\nEye check-up / eyewear enquiry:\n• Name: ${name}\n• Phone: ${phone}\n• Need: ${need}\n• Preferred Slot: ${slot}`;
+
+                document.getElementById('opt-wa-text').textContent = msg;
+                document.getElementById('opt-wa-link').href = `https://wa.me/${OPTICS_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+                document.getElementById('opt-wa-box').classList.remove('hidden');
+            } catch (err) {
+                console.error("Error generating optical WhatsApp message:", err);
             }
-            document.getElementById('feedback-modal').classList.remove('hidden');
-            event.target.reset();
         }
 
-        function openOfferModal(mode) {
-            const titleEl = document.getElementById('modal-title');
-            const descEl = document.getElementById('modal-desc');
-            const closeBtn = document.getElementById('modal-close-btn');
+        function copyOptMessage() {
+            const textEl = document.getElementById('opt-wa-text');
+            const btn = document.getElementById('opt-copy-btn');
+            if (!textEl || !textEl.textContent) return;
 
-            if (currentLang === 'ta') {
-                titleEl.innerText = mode === 'WhatsApp' ? "நேரடி வாட்ஸ்அப் இணைப்பு" : "சிறப்பு காம்போ ஆஃபர் விவரம்";
-                descEl.innerText = "கஸ்டமர் இதை அழுத்தியவுடன் Vision Care Optics வாட்ஸ்அப் சாட் (+91 94444 00074) திறந்து ஆஃபர் & அப்பாயின்ட்மென்ட் விவரங்களை எளிதாகப் பெறலாம்.";
-                closeBtn.innerText = "சரி (Close)";
-            } else {
-                titleEl.innerText = mode === 'WhatsApp' ? "Direct WhatsApp Chat" : "Combo Offer & Appointment";
-                descEl.innerText = "Clicking this opens a pre-filled WhatsApp chat with Vision Care Optics (+91 94444 00074) for frame/lens combo details and bookings.";
-                closeBtn.innerText = "Close Preview";
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = textEl.textContent;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+
+                const prev = btn.textContent;
+                btn.textContent = currentOptLang === 'ta' ? "காப்பி ஆனது ✓" : "Copied ✓";
+                setTimeout(() => {
+                    btn.textContent = prev;
+                }, 1800);
+            } catch (err) {
+                console.error("Copy error:", err);
             }
-            document.getElementById('feedback-modal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('feedback-modal').classList.add('hidden');
         }
     </script>
 </body>
